@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciclo de Vida del Desarrollo de Software</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            max-width: 1200px;
+            width: 100%;
+        }
+        
+        .title {
+            text-align: center;
+            color: white;
+            font-size: 2.5em;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .lifecycle-flow {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .phase {
+            background: linear-gradient(145deg, #ffffff, #f0f0f0);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            min-width: 150px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .phase:hover {
+            transform: translateY(-10px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            background: linear-gradient(145deg, #f8f9ff, #e1e8ff);
+        }
+        
+        .phase-number {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin: 0 auto 10px;
+            font-size: 14px;
+        }
+        
+        .phase-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+        }
+        
+        .phase-description {
+            font-size: 12px;
+            color: #666;
+            line-height: 1.4;
+        }
+        
+        .arrow {
+            font-size: 24px;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+            100% { opacity: 0.6; transform: scale(1); }
+        }
+        
+        .phase-details {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+        }
+        
+        .details-title {
+            color: #333;
+            font-size: 24px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .detail-card {
+            background: linear-gradient(145deg, #f8f9ff, #ffffff);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        
+        .detail-card h4 {
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 18px;
+        }
+        
+        .detail-card ul {
+            color: #666;
+            padding-left: 20px;
+        }
+        
+        .detail-card li {
+            margin-bottom: 5px;
+            line-height: 1.4;
+        }
+        
+        .active-phase {
+            background: linear-gradient(145deg, #667eea, #764ba2) !important;
+            color: white !important;
+            transform: scale(1.1);
+        }
+        
+        .active-phase .phase-title,
+        .active-phase .phase-description {
+            color: white !important;
+        }
+        
+        .active-phase .phase-number {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .lifecycle-flow {
+                flex-direction: column;
+            }
+            
+            .arrow {
+                transform: rotate(90deg);
+            }
+            
+            .title {
+                font-size: 2em;
+            }
+            
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="title">Ciclo de Vida del Desarrollo de Software</h1>
+        
+        <div class="lifecycle-flow">
+            <div class="phase" data-phase="1">
+                <div class="phase-number">1</div>
+                <div class="phase-title">Planificación</div>
+                <div class="phase-description">Definición de objetivos y alcance del proyecto</div>
+            </div>
+            
+            <div class="arrow">→</div>
+            
+            <div class="phase" data-phase="2">
+                <div class="phase-number">2</div>
+                <div class="phase-title">Análisis de Requisitos</div>
+                <div class="phase-description">Recopilación y documentación de necesidades</div>
+            </div>
+            
+            <div class="arrow">→</div>
+            
+            <div class="phase" data-phase="3">
+                <div class="phase-number">3</div>
+                <div class="phase-title">Diseño</div>
+                <div class="phase-description">Arquitectura y diseño del sistema</div>
+            </div>
+            
+            <div class="arrow">→</div>
+            
+            <div class="phase" data-phase="4">
+                <div class="phase-number">4</div>
+                <div class="phase-title">Codificación</div>
+                <div class="phase-description">Desarrollo e implementación del código</div>
+            </div>
+            
+            <div class="arrow">→</div>
+            
+            <div class="phase" data-phase="5">
+                <div class="phase-number">5</div>
+                <div class="phase-title">Pruebas</div>
+                <div class="phase-description">Verificación y validación del software</div>
+            </div>
+            
+            <div class="arrow">→</div>
+            
+            <div class="phase" data-phase="6">
+                <div class="phase-number">6</div>
+                <div class="phase-title">Implementación</div>
+                <div class="phase-description">Despliegue del sistema en producción</div>
+            </div>
+            
+            <div class="arrow">→</div>
+            
+            <div class="phase" data-phase="7">
+                <div class="phase-number">7</div>
+                <div class="phase-title">Mantenimiento</div>
+                <div class="phase-description">Soporte continuo y mejoras del sistema</div>
+            </div>
+        </div>
+        
+        <div class="phase-details">
+            <h2 class="details-title">Detalles de cada fase</h2>
+            <div class="details-grid">
+                <div class="detail-card" id="detail-1">
+                    <h4>📋 Planificación</h4>
+                    <ul>
+                        <li>Definición de objetivos del proyecto</li>
+                        <li>Estimación de recursos y tiempos</li>
+                        <li>Análisis de viabilidad</li>
+                        <li>Planificación de riesgos</li>
+                        <li>Asignación de roles y responsabilidades</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card" id="detail-2">
+                    <h4>🔍 Análisis de Requisitos</h4>
+                    <ul>
+                        <li>Recopilación de necesidades del usuario</li>
+                        <li>Documentación de requisitos funcionales</li>
+                        <li>Especificación de requisitos no funcionales</li>
+                        <li>Validación con stakeholders</li>
+                        <li>Casos de uso y historias de usuario</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card" id="detail-3">
+                    <h4>🎨 Diseño</h4>
+                    <ul>
+                        <li>Diseño de arquitectura del sistema</li>
+                        <li>Diseño de interfaz de usuario</li>
+                        <li>Modelo de base de datos</li>
+                        <li>Diagramas UML y documentación técnica</li>
+                        <li>Selección de tecnologías</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card" id="detail-4">
+                    <h4>💻 Codificación</h4>
+                    <ul>
+                        <li>Desarrollo del código fuente</li>
+                        <li>Implementación de funcionalidades</li>
+                        <li>Seguimiento de estándares de codificación</li>
+                        <li>Control de versiones</li>
+                        <li>Revisiones de código</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card" id="detail-5">
+                    <h4>🧪 Pruebas</h4>
+                    <ul>
+                        <li>Pruebas unitarias</li>
+                        <li>Pruebas de integración</li>
+                        <li>Pruebas del sistema</li>
+                        <li>Pruebas de aceptación del usuario</li>
+                        <li>Detección y corrección de errores</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card" id="detail-6">
+                    <h4>🚀 Implementación</h4>
+                    <ul>
+                        <li>Despliegue en el entorno de producción</li>
+                        <li>Migración de datos</li>
+                        <li>Capacitación de usuarios</li>
+                        <li>Documentación del sistema</li>
+                        <li>Monitoreo inicial</li>
+                    </ul>
+                </div>
+                
+                <div class="detail-card" id="detail-7">
+                    <h4>🔧 Mantenimiento</h4>
+                    <ul>
+                        <li>Corrección de errores</li>
+                        <li>Actualizaciones y mejoras</li>
+                        <li>Adaptación a nuevos requisitos</li>
+                        <li>Soporte técnico continuo</li>
+                        <li>Optimización del rendimiento</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Interactividad para resaltar fases
+        const phases = document.querySelectorAll('.phase');
+        const detailCards = document.querySelectorAll('.detail-card');
+        
+        phases.forEach(phase => {
+            phase.addEventListener('click', () => {
+                // Remover clase activa de todas las fases
+                phases.forEach(p => p.classList.remove('active-phase'));
+                detailCards.forEach(card => card.style.transform = 'scale(1)');
+                
+                // Agregar clase activa a la fase clickeada
+                phase.classList.add('active-phase');
+                
+                // Resaltar el detalle correspondiente
+                const phaseNumber = phase.getAttribute('data-phase');
+                const detailCard = document.getElementById(`detail-${phaseNumber}`);
+                if (detailCard) {
+                    detailCard.style.transform = 'scale(1.05)';
+                    detailCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            });
+        });
+        
+        // Animación automática de fases
+        let currentPhase = 0;
+        setInterval(() => {
+            phases.forEach(p => p.classList.remove('active-phase'));
+            phases[currentPhase].classList.add('active-phase');
+            currentPhase = (currentPhase + 1) % phases.length;
+        }, 3000);
+    </script>
+</body>
+</html>
